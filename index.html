@@ -116,6 +116,10 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
+    /* Easter egg accordion (kept separate from Expand All) */
+    .egg-item.open .accordion-content { grid-template-rows: 1fr; }
+    .egg-item.open .chevron-icon { transform: rotate(180deg); }
+
     /* Keyboard focus and reduced motion */
     button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
       outline: 2px solid #38BDF8;
@@ -170,7 +174,7 @@
         <span class="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 text-[#38BDF8]">t : Branching Tree</span>
         <span class="rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2.5 py-1 text-[#F59E0B]">τ_TVA : Control Rail</span>
         <span class="rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-1 text-[#A855F7]">τ_Void : Entropy Sink</span>
-        <span class="rounded-full border border-[#1E293B] bg-[#111827] px-2.5 py-1 text-[#94A3B8]">Edition 3.0 : Physics Enriched</span>
+        <span class="rounded-full border border-[#1E293B] bg-[#111827] px-2.5 py-1 text-[#94A3B8]">Edition 3.1 : Physics Enriched</span>
       </div>
 
       <h1 class="text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl md:text-5xl leading-[1.14]">
@@ -185,13 +189,14 @@
       <nav aria-label="Article navigation" class="mt-6 rounded-xl border border-[#1E293B] bg-[#111827]/70 p-4">
         <div class="mb-2 text-[11px] font-mono uppercase tracking-wider text-[#94A3B8]">Architecture Index</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-xs">
+          <a href="#atlas" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition">00. Full Map &amp; Timeline Atlas</a>
           <a href="#section-1" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition">01. Orthogonal Layers &amp; Metrics</a>
           <a href="#section-2" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#F59E0B] transition">02. Twin-Rail Sandwich &amp; FIFO</a>
           <a href="#section-3" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#38BDF8] transition">03. Detours &amp; Cauchy Filters</a>
           <a href="#section-4" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#A855F7] transition">04. Decay, Free Energy &amp; Alioth</a>
           <a href="#section-5" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#CBD5E1] transition">05. Remaining Caveats</a>
           <a href="#math-appendix" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#A855F7] hover:bg-[#A855F7]/10 transition">06. Mathematical Appendix</a>
-          <a href="#extra-trivia" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#34D399] hover:bg-[#34D399]/10 transition sm:col-span-2 md:col-span-3">07. Extra Trivia: Bifrost &amp; Stormbreaker Spatial Limit, Endgame Mobius/Quantum Mechanics</a>
+          <a href="#extra-trivia" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#34D399] hover:bg-[#34D399]/10 transition sm:col-span-2 md:col-span-3">07. Extra Trivia: Bifrost &amp; Stormbreaker Spatial Limit, Endgame Mobius/Quantum Mechanics, Python Easter Egg</a>
         </div>
       </nav>
     </section>
@@ -304,8 +309,226 @@
       </figcaption>
     </figure>
 
+    <!-- Figure 2: Full Timeline Map -->
+    <figure id="full-map" class="mb-12 overflow-hidden rounded-2xl border border-[#1E293B] bg-[#111827] shadow-xl">
+      <div class="border-b border-[#1E293B] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-semibold tracking-wider uppercase text-[#CBD5E1]">Figure 2: The Full Timeline Map</span>
+        <span class="text-[11px] font-mono text-[#94A3B8]">Swipe sideways on small screens</span>
+      </div>
+      <div class="overflow-x-auto p-3 sm:p-5 bg-[#0B1120]/50">
+        <svg viewBox="0 0 760 580" class="w-full h-auto min-w-[700px]" role="img" aria-label="Full timeline map. The TVA and Void rails sit above a single trunk timeline. After Loki the trunk forks into Earth-616, Earth-828, Xandar, Asgard, Sakaar and Kree branches. Branch endings drain to a capped Alioth.">
+          <defs>
+            <marker id="f2-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#F59E0B"/></marker>
+            <marker id="f2-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#A855F7"/></marker>
+            <marker id="f2-cyan" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,1 L9,5 L0,9 Z" fill="#38BDF8"/></marker>
+            <linearGradient id="f2-alioth" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A855F7" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#4C1D95" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Zones -->
+          <rect x="18" y="18" width="724" height="194" rx="12" fill="#111827" fill-opacity="0.7" stroke="#1E293B"/>
+          <rect x="18" y="222" width="724" height="340" rx="12" fill="#111827" fill-opacity="0.7" stroke="#1E293B"/>
+          <text x="32" y="34" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">COUPLED META-TEMPORAL RAILS (τ LAYER)</text>
+          <text x="32" y="242" fill="#94A3B8" font-size="10" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">IN-UNIVERSE MANIFOLD (t LAYER)</text>
+
+          <!-- Transfer law pill -->
+          <rect x="462" y="24" width="210" height="24" rx="6" fill="#0B1120" stroke="#1E293B"/>
+          <text x="567" y="40" fill="#F8FAFC" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace">τ_Void = r_τ·τ_TVA + δ_i</text>
+
+          <!-- TVA rail -->
+          <text x="60" y="52" fill="#F59E0B" font-size="12" font-weight="600" font-family="Inter, sans-serif">TVA control rail (τ_TVA)</text>
+          <line x1="60" y1="78" x2="690" y2="78" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <path d="M690 78 H704" fill="none" stroke="#F59E0B" stroke-width="4" marker-end="url(#f2-amber)"/>
+          <circle cx="110" cy="78" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="170" cy="78" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="2"/>
+          <circle cx="230" cy="78" r="5" fill="#F8FAFC" stroke="#F59E0B" stroke-width="2"/>
+          <text x="110" y="68" fill="#FCD34D" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">TVA1</text>
+          <text x="170" y="68" fill="#FCD34D" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">TVA2</text>
+          <text x="230" y="68" fill="#FCD34D" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">TVA3</text>
+          <path d="M 330 78 C 330 38, 410 38, 410 78 C 410 98, 330 98, 330 78" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="370" y="34" fill="#FCD34D" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">Novikov loop (S2)</text>
+
+          <!-- Void rail -->
+          <line x1="60" y1="150" x2="656" y2="150" stroke="#A855F7" stroke-width="4" stroke-linecap="round" marker-end="url(#f2-purple)"/>
+          <circle cx="140" cy="150" r="5" fill="#F8FAFC" stroke="#A855F7" stroke-width="2"/>
+          <circle cx="200" cy="150" r="5" fill="#F8FAFC" stroke="#A855F7" stroke-width="2"/>
+          <circle cx="260" cy="150" r="5" fill="#F8FAFC" stroke="#A855F7" stroke-width="2"/>
+          <text x="60" y="174" fill="#C084FC" font-size="12" font-weight="600" font-family="Inter, sans-serif">Void entropy sink rail (τ_Void)</text>
+
+          <!-- Pruning sync arrows (TVA to Void) -->
+          <line x1="110" y1="84" x2="138" y2="143" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#f2-purple)"/>
+          <line x1="170" y1="84" x2="198" y2="143" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#f2-purple)"/>
+          <line x1="230" y1="84" x2="258" y2="143" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#f2-purple)"/>
+
+          <!-- Alioth -->
+          <circle cx="692" cy="150" r="26" fill="url(#f2-alioth)" stroke="#A855F7" stroke-width="1.5"/>
+          <circle cx="692" cy="150" r="10" fill="#0B1120"/>
+          <text x="692" y="154" fill="#E9D5FF" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">Alioth</text>
+          <text x="692" y="116" fill="#E9D5FF" font-size="10" text-anchor="middle" font-family="Inter, sans-serif">capped at C_max</text>
+
+          <!-- One-way projection (TVA to any t, branch) -->
+          <line x1="290" y1="84" x2="290" y2="410" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#f2-amber)"/>
+          <line x1="600" y1="84" x2="600" y2="338" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#f2-amber)"/>
+          <text x="298" y="200" fill="#FCD34D" font-size="10" font-family="Inter, sans-serif">One-way access: τ → (t, branch)</text>
+
+          <!-- Before / after Loki boundary -->
+          <line x1="330" y1="252" x2="330" y2="512" stroke="#F8FAFC" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <text x="40" y="268" fill="#BAE6FD" font-size="11" font-weight="600" font-family="Inter, sans-serif">Before Loki: one timeline</text>
+          <text x="342" y="268" fill="#BAE6FD" font-size="11" font-weight="600" font-family="Inter, sans-serif">After Loki: every point can fork</text>
+
+          <!-- Trunk and main branch -->
+          <circle cx="60" cy="420" r="7" fill="#38BDF8"/>
+          <text x="60" y="444" fill="#38BDF8" font-size="10" text-anchor="middle" font-family="JetBrains Mono, monospace">t₀</text>
+          <path d="M67 420 H330" fill="none" stroke="#38BDF8" stroke-width="4"/>
+          <path d="M330 420 H636" fill="none" stroke="#38BDF8" stroke-width="3" marker-end="url(#f2-cyan)"/>
+          <text x="76" y="408" fill="#BAE6FD" font-size="11" font-weight="600" font-family="Inter, sans-serif">Sacred Timeline: one history</text>
+          <text x="540" y="412" fill="#BAE6FD" font-size="11" font-weight="600" font-family="Inter, sans-serif">Earth-616 <tspan font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">[:E616]</tspan></text>
+
+          <!-- Forks after Loki -->
+          <g fill="none" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.8">
+            <path d="M360 420 C390 420 390 306 430 306 H640"/>
+            <path d="M395 420 C425 420 425 344 465 344 H640"/>
+            <path d="M430 420 C460 420 460 382 500 382 H640"/>
+            <path d="M465 420 C495 420 495 496 535 496 H640"/>
+            <path d="M500 420 C530 420 530 458 570 458 H640"/>
+          </g>
+          <g fill="#38BDF8">
+            <circle cx="360" cy="420" r="4"/><circle cx="395" cy="420" r="4"/><circle cx="430" cy="420" r="4"/><circle cx="465" cy="420" r="4"/><circle cx="500" cy="420" r="4"/>
+          </g>
+          <text x="440" y="298" fill="#7DD3FC" font-size="10.5" font-family="Inter, sans-serif">Xandar / Nova Empire</text>
+          <text x="475" y="336" fill="#7DD3FC" font-size="10.5" font-family="Inter, sans-serif">Earth-828 <tspan font-family="JetBrains Mono, monospace" font-size="10" fill="#94A3B8">[:E828]</tspan></text>
+          <text x="510" y="374" fill="#7DD3FC" font-size="10.5" font-family="Inter, sans-serif">Kree Empire / exoplanets</text>
+          <text x="580" y="450" fill="#7DD3FC" font-size="10.5" font-family="Inter, sans-serif">Asgard / Sakaar</text>
+          <text x="575" y="512" fill="#7DD3FC" font-size="10.5" font-family="Inter, sans-serif">Any other world</text>
+
+          <!-- Branch endings: A anchor-being loss, B systemic collapse, C incursion -->
+          <circle cx="650" cy="306" r="7" fill="#F59E0B"/>
+          <text x="650" y="309" fill="#0B1120" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">A</text>
+          <circle cx="650" cy="382" r="7" fill="#F59E0B"/>
+          <text x="650" y="385" fill="#0B1120" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">B</text>
+          <path d="M640 458 C658 458 662 477 673 477" fill="none" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.8"/>
+          <path d="M640 496 C658 496 662 477 673 477" fill="none" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.8"/>
+          <circle cx="680" cy="477" r="7" fill="#F59E0B"/>
+          <text x="680" y="480" fill="#0B1120" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter, sans-serif">C</text>
+
+          <!-- Passive decay drain to Alioth -->
+          <line x1="657" y1="306" x2="692" y2="306" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <line x1="657" y1="382" x2="692" y2="382" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <line x1="687" y1="477" x2="692" y2="477" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <line x1="692" y1="477" x2="692" y2="180" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#f2-purple)"/>
+          <text x="700" y="262" fill="#C084FC" font-size="10" font-family="Inter, sans-serif">Decay</text>
+          <text x="700" y="274" fill="#C084FC" font-size="10" font-family="Inter, sans-serif">drains</text>
+          <text x="700" y="286" fill="#C084FC" font-size="10" font-family="Inter, sans-serif">to Void</text>
+
+          <!-- Notes and legend -->
+          <text x="40" y="528" fill="#94A3B8" font-size="10" font-family="Inter, sans-serif">Example endings in this model: A anchor-being loss, B systemic collapse, C incursion (branches collide)</text>
+          <line x1="40" y1="546" x2="64" y2="546" stroke="#38BDF8" stroke-width="3"/>
+          <text x="70" y="550" fill="#CBD5E1" font-size="10" font-family="Inter, sans-serif">Branch (t)</text>
+          <line x1="150" y1="546" x2="174" y2="546" stroke="#F59E0B" stroke-width="3"/>
+          <text x="180" y="550" fill="#CBD5E1" font-size="10" font-family="Inter, sans-serif">TVA rail</text>
+          <line x1="250" y1="546" x2="274" y2="546" stroke="#A855F7" stroke-width="3"/>
+          <text x="280" y="550" fill="#CBD5E1" font-size="10" font-family="Inter, sans-serif">Void rail</text>
+          <line x1="350" y1="546" x2="374" y2="546" stroke="#F59E0B" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <text x="380" y="550" fill="#CBD5E1" font-size="10" font-family="Inter, sans-serif">One-way access</text>
+          <line x1="490" y1="546" x2="514" y2="546" stroke="#A855F7" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="520" y="550" fill="#CBD5E1" font-size="10" font-family="Inter, sans-serif">Decay to Void</text>
+        </svg>
+      </div>
+      <figcaption class="border-t border-[#1E293B] px-5 py-3 text-xs leading-relaxed text-[#94A3B8]">
+        Redrawn from the Twin-Rail infographic with this page's rules: <span class="text-[#38BDF8] font-medium">one trunk before Loki</span>, forks at any point after, and an <span class="text-[#A855F7] font-medium">Alioth that is capped</span>. The TVA reaches any <span class="font-mono">(t, branch)</span> one way only. Planets such as Xandar and Sakaar are places that seed forks through events, not timelines in themselves. The branch labels <span class="font-mono">[:E616]</span> and <span class="font-mono">[:E828]</span> hide a small joke; see Section 07.
+      </figcaption>
+    </figure>
+
     <!-- Article Sections -->
     <article class="space-y-12 leading-relaxed text-[#E2E8F0]">
+
+      <!-- Atlas -->
+      <section id="atlas" class="rounded-2xl border border-[#1E293B] bg-[#111827]/75 p-6 sm:p-8 shadow-sm">
+        <div class="mb-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8]">The Atlas</div>
+        <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC] mb-5">
+          Every Timeline at a Glance
+        </h2>
+        <p class="mb-5 text-[15px] sm:text-base text-[#CBD5E1]">
+          Figure 2 shows how the pieces connect. This atlas names each branch on it and says what seeds it. Cards marked in amber are places that seed forks through events. The model is a theory, and the show does not state any of these fork points.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Earth-616 (Sacred Timeline)</h3>
+              <span class="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2 py-0.5 text-[10px] font-mono text-[#38BDF8]">Trunk</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">In the show, the Sacred Timeline is the one history the TVA protects. In this model it is the trunk: a single chain before Loki, and one branch among many after.</p>
+          </div>
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Earth-828</h3>
+              <span class="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2 py-0.5 text-[10px] font-mono text-[#38BDF8]">Fork, label from your model</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">The world of <em>The Fantastic Four: First Steps</em>. It is drawn as an early fork off the trunk. As far as I know the films do not say where it split, so the split point is this model's guess.</p>
+          </div>
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Xandar / Nova Empire</h3>
+              <span class="rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-mono text-[#F59E0B]">Seeded by an event</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">Xandar is a place, not a timeline. Here a policy shift, such as the Nova Corps changing its treaties, seeds a new branch that then evolves under its own causality.</p>
+          </div>
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Asgard / Sakaar</h3>
+              <span class="rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-mono text-[#F59E0B]">Seeded by an event</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">Both are places. Sakaar's odd clock (Thor arrived weeks after Loki) is time dilation inside one branch, not branching. Forks come from events there, not from the lag.</p>
+          </div>
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Kree Empire / exoplanets</h3>
+              <span class="rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2 py-0.5 text-[10px] font-mono text-[#F59E0B]">Seeded by an event</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">Any world off Earth can seed a branch the same way. The Kree Empire and unnamed exoplanets stand in for all of them.</p>
+          </div>
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-4">
+            <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-[#F8FAFC]">Any other point</h3>
+              <span class="rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 px-2 py-0.5 text-[10px] font-mono text-[#A855F7]">After Loki only</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#94A3B8]">After Loki every point can fork, given an event that matters downstream (Equation 5). Whether the branch survives depends on isolation (Equation 9) and the free-energy cap (Equations 7 and 13).</p>
+          </div>
+        </div>
+
+        <h3 class="mt-8 mb-3 text-base font-semibold text-[#F8FAFC]">Three clocks, three jobs</h3>
+        <div class="overflow-x-auto rounded-xl border border-[#1E293B]">
+          <table class="w-full min-w-[560px] text-left text-xs sm:text-sm">
+            <thead class="bg-[#0B1120] text-[#94A3B8]">
+              <tr>
+                <th class="px-4 py-2.5 font-medium">Clock</th>
+                <th class="px-4 py-2.5 font-medium">What it measures</th>
+                <th class="px-4 py-2.5 font-medium">Who can read it</th>
+              </tr>
+            </thead>
+            <tbody class="text-[#CBD5E1]">
+              <tr class="border-t border-[#1E293B]">
+                <td class="px-4 py-2.5 font-mono text-[#38BDF8]">t</td>
+                <td class="px-4 py-2.5">In-universe proper time along one branch</td>
+                <td class="px-4 py-2.5">Everyone inside that branch</td>
+              </tr>
+              <tr class="border-t border-[#1E293B]">
+                <td class="px-4 py-2.5 font-mono text-[#F59E0B]">τ_TVA</td>
+                <td class="px-4 py-2.5">The TVA's order of pruning, audits and loops</td>
+                <td class="px-4 py-2.5">The TVA, with one-way access down to any (t, branch)</td>
+              </tr>
+              <tr class="border-t border-[#1E293B]">
+                <td class="px-4 py-2.5 font-mono text-[#A855F7]">τ_Void</td>
+                <td class="px-4 py-2.5">Arrival order of pruned and decayed material</td>
+                <td class="px-4 py-2.5">Set by the transfer law from τ_TVA (Equation 2)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- Section 1 -->
       <section id="section-1" class="rounded-2xl border border-[#1E293B] bg-[#111827]/75 p-6 sm:p-8 shadow-sm">
@@ -1010,10 +1233,10 @@
           <span class="rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-mono text-[#6EE7B7]">Side Notes</span>
         </div>
         <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC] mb-4">
-          Extra Trivia: Bifrost &amp; Stormbreaker Spatial-Only Limit, Endgame Mobius/Quantum Mechanics
+          Extra Trivia: Bifrost &amp; Stormbreaker Spatial-Only Limit, Endgame Mobius/Quantum Mechanics, and a Python Easter Egg
         </h2>
         <p class="mb-5 text-[15px] sm:text-base text-[#CBD5E1]">
-          Kept separate from the core timeline physics above so the main Twin-Rail model stays clean, these two notes address why the Bifrost and Stormbreaker cannot act as a time machine and how <em>Avengers: Endgame</em> navigated <span class="font-mono text-[#38BDF8]">t</span>-layer branches.
+          Kept separate from the core timeline physics above so the main Twin-Rail model stays clean, these notes address why the Bifrost and Stormbreaker cannot act as a time machine and how <em>Avengers: Endgame</em> navigated <span class="font-mono text-[#38BDF8]">t</span>-layer branches, plus a Python joke hiding in the branch labels.
         </p>
 
         <div class="space-y-5 text-[15px] sm:text-base text-[#CBD5E1]">
@@ -1040,6 +1263,51 @@
             </p>
             <div class="overflow-x-auto py-1 text-center">
               $$\mathcal{M}^{-1}\!\circ \mathcal{Q}\big(t_0, x_0, b_0\big) = (t', x', b') \;\xrightarrow{\;\text{eigenvalue lock}\;}\; (t_0, x_0, b_0), \qquad \Delta\tau = 0$$
+            </div>
+          </div>
+
+          <div class="egg-item rounded-xl border border-[#34D399]/30 bg-[#0B1120]">
+            <button type="button" onclick="toggleEgg(this)" aria-expanded="false" class="flex w-full items-center justify-between gap-3 rounded-xl px-5 py-4 text-left text-base font-semibold text-[#34D399] hover:bg-[#1E293B]/40 transition">
+              <span>3. Easter egg: why do the labels read <span class="font-mono">[:E616]</span> and <span class="font-mono">[:E828]</span>?</span>
+              <svg class="chevron-icon h-4 w-4 shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="space-y-4 px-5 pb-5 text-sm text-[#94A3B8]">
+                  <p>
+                    They are a Python joke. In Python, <span class="font-mono text-[#F8FAFC]">history[:616]</span> and <span class="font-mono text-[#F8FAFC]">history[:828]</span> both start at index 0, so they begin with exactly the same events and only differ in where they stop. Treat a timeline as a list of events and the labels say: same prefix, then a split. (Strictly, <span class="font-mono text-[#F8FAFC]">[:E616]</span> is not valid Python because slices need numbers. <span class="font-mono text-[#F8FAFC]">[:616]</span> is.)
+                  </p>
+                  <p>
+                    A fork is better written as a shared prefix plus two different tails. Move the slider to choose when "something" happened that pulled Earth-616 and Earth-828 apart.
+                  </p>
+
+                  <div>
+                    <div class="mb-1 flex justify-between text-xs">
+                      <label for="egg-k" class="text-[#CBD5E1]">Divergence point (<span class="font-mono text-[#F8FAFC]">k</span>)</label>
+                      <span id="egg-kval" class="font-mono text-[#F8FAFC]">14</span>
+                    </div>
+                    <input id="egg-k" type="range" min="1" max="23" step="1" value="14" class="w-full" oninput="updateEgg()">
+                  </div>
+
+                  <div class="space-y-2" aria-hidden="true">
+                    <div class="flex items-center gap-2">
+                      <span class="w-20 shrink-0 text-xs font-mono text-[#FB7185]">Earth-616</span>
+                      <div id="egg-row-616" class="flex flex-1 gap-0.5"></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="w-20 shrink-0 text-xs font-mono text-[#34D399]">Earth-828</span>
+                      <div id="egg-row-828" class="flex flex-1 gap-0.5"></div>
+                    </div>
+                  </div>
+                  <p id="egg-note" class="text-xs text-[#CBD5E1]"></p>
+
+                  <pre class="overflow-x-auto rounded-lg border border-[#1E293B] bg-[#111827] p-3 text-xs leading-relaxed text-[#CBD5E1]"><code id="egg-code"></code></pre>
+
+                  <p>
+                    Read literally, <span class="font-mono text-[#F8FAFC]">[:616]</span> is a prefix of <span class="font-mono text-[#F8FAFC]">[:828]</span>, which would make Earth-616 an ancestor of Earth-828. The shared-prefix version above is the one that matches the Atlas: same history up to <span class="font-mono text-[#F8FAFC]">k</span>, then two branches.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1256,7 +1524,7 @@
         '',
         '5/ Confluent detours (Classic Loki) snap back into the trunk until re-coupling triggers a Nexus spike. Apocalypses act as Cauchy boundary filters; Lamentis-1 shifts the phase-transition timestamp.',
         '',
-        '6/ Yggdrasil runs under a finite free-energy cap. Alioth scales exponentially (C = C0 * e^(lambda * tau)) to recycle scrap. Bonus: Bifrost and Stormbreaker are spatial-only (Delta t = 0), so time shifts need external hardware; Endgame Mobius GPS locks t-layer returns.'
+        '6/ Yggdrasil runs under a free-energy cap, so Alioth ramps up exponentially only until a finite limit: C = min(C0*e^(lambda*tau), Cmax). Bifrost and Stormbreaker are spatial-only (Delta t = 0); time shifts need external hardware.'
       ].join('\n');
 
       const fallbackCopy = () => {
@@ -1294,10 +1562,48 @@
       }, 2600);
     }
 
+    // Easter egg: shared prefix, then divergence
+    function toggleEgg(btn) {
+      const item = btn.closest('.egg-item');
+      item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', item.classList.contains('open') ? 'true' : 'false');
+    }
+
+    function updateEgg() {
+      const N = 24;
+      const k = parseInt(document.getElementById('egg-k').value, 10);
+      document.getElementById('egg-kval').textContent = k;
+
+      const cell = (color) => '<span class="h-4 flex-1 rounded-sm" style="background:' + color + '"></span>';
+      let row616 = '';
+      let row828 = '';
+      for (let i = 0; i < N; i++) {
+        row616 += cell(i < k ? '#38BDF8' : '#FB7185');
+        row828 += cell(i < k ? '#38BDF8' : '#34D399');
+      }
+      document.getElementById('egg-row-616').innerHTML = row616;
+      document.getElementById('egg-row-828').innerHTML = row828;
+
+      document.getElementById('egg-note').textContent =
+        'Identical through event ' + k + ' (blue). Different from event ' + (k + 1) + ' onward.';
+
+      document.getElementById('egg-code').textContent = [
+        'history   = [...]                      # one timeline, one event list',
+        'k         = ' + k + '                          # the moment something happened',
+        'shared    = history[:k]                # identical through event ' + k,
+        'earth_616 = shared + tail_a            # one outcome',
+        'earth_828 = shared + tail_b            # another outcome',
+        '',
+        'assert earth_616[:k] == earth_828[:k]  # True: same point, once',
+        'assert earth_616[k:] != earth_828[k:]  # True: then they diverge'
+      ].join('\n');
+    }
+
     // Initialize simulators on load
     updateTransferSim();
     updateAliothSim();
     syncToggleButtons();
+    updateEgg();
   </script>
 </body>
 </html>
