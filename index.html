@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Marvel Multiverse Temporal Architecture</title>
+  <meta name="description" content="A fan-theory physics model of the MCU multiverse: a branching Yggdrasil tree, parallel TVA and Void time rails, and 14 formal equations with two interactive simulators.">
+  <meta property="og:title" content="The Marvel Multiverse Temporal Architecture">
+  <meta property="og:description" content="Fan theory with physics analogies: branching timelines, TVA and Void rails, Alioth recycling.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9203;</text></svg>">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Inter & JetBrains Mono Fonts -->
@@ -110,6 +115,16 @@
     #toast {
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
+
+    /* Keyboard focus and reduced motion */
+    button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
+      outline: 2px solid #38BDF8;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .accordion-content, .chevron-icon, #toast, #progress-bar { transition: none !important; }
+    }
   </style>
 </head>
 <body class="bg-grid min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-100">
@@ -128,7 +143,7 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <a href="#math-appendix" class="rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-xs font-medium text-[#A855F7] hover:border-[#A855F7]/60 hover:text-purple-200 transition">
-          Equations (8)
+          Equations (14)
         </a>
         <a href="#extra-trivia" class="rounded-lg border border-[#1E293B] bg-[#111827] px-3 py-1.5 text-xs font-medium text-[#34D399] hover:border-[#34D399]/60 hover:text-emerald-200 transition">
           Extra Trivia
@@ -155,7 +170,7 @@
         <span class="rounded-full border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-2.5 py-1 text-[#38BDF8]">t : Branching Tree</span>
         <span class="rounded-full border border-[#F59E0B]/30 bg-[#F59E0B]/10 px-2.5 py-1 text-[#F59E0B]">τ_TVA : Control Rail</span>
         <span class="rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-1 text-[#A855F7]">τ_Void : Entropy Sink</span>
-        <span class="rounded-full border border-[#1E293B] bg-[#111827] px-2.5 py-1 text-[#94A3B8]">Edition 2.5 : Physics Enriched</span>
+        <span class="rounded-full border border-[#1E293B] bg-[#111827] px-2.5 py-1 text-[#94A3B8]">Edition 3.0 : Physics Enriched</span>
       </div>
 
       <h1 class="text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl md:text-5xl leading-[1.14]">
@@ -176,7 +191,7 @@
           <a href="#section-4" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#A855F7] transition">04. Decay, Free Energy &amp; Alioth</a>
           <a href="#section-5" class="rounded-lg px-2.5 py-1.5 text-[#CBD5E1] hover:bg-[#1E293B]/60 hover:text-[#CBD5E1] transition">05. Remaining Caveats</a>
           <a href="#math-appendix" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#A855F7] hover:bg-[#A855F7]/10 transition">06. Mathematical Appendix</a>
-          <a href="#extra-trivia" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#34D399] hover:bg-[#34D399]/10 transition sm:col-span-2 md:col-span-3">07. Extra Trivia: Bifrost Spatial Limit &amp; Endgame Mobius/Quantum Mechanics</a>
+          <a href="#extra-trivia" class="rounded-lg px-2.5 py-1.5 font-semibold text-[#34D399] hover:bg-[#34D399]/10 transition sm:col-span-2 md:col-span-3">07. Extra Trivia: Bifrost &amp; Stormbreaker Spatial Limit, Endgame Mobius/Quantum Mechanics</a>
         </div>
       </nav>
     </section>
@@ -415,21 +430,21 @@
             <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A855F7]"></span>
             <div>
               <strong class="text-[#F8FAFC]">FIFO pruning queue:</strong>
-              Pruning feeds the Void in a first-pruned, first-delivered order (Mobius &rarr; Loki &rarr; Sylvie) without needing an absolute wall-clock shared with normal spacetime.
+              The TVA's pruning feeds the Void in a first-pruned, first-delivered order (Mobius &rarr; Loki, both in Season 1, Episode 4) without needing an absolute wall-clock shared with normal spacetime. Sylvie enters the Void later by pruning herself in Episode 5, so she joins the queue by a different route. The simulators treat her as a third arrival to stress-test the guardrail.
             </div>
           </li>
           <li class="flex gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F59E0B]"></span>
             <div>
               <strong class="text-[#F8FAFC]">Self-consistent time-slipping:</strong>
-              Overlapping Lokis inside the TVA during Season 2 satisfy Novikov self-consistency as a fixed point on a single causal track rather than spawning duplicate TVAs. When future Loki steps into the hallway to prune past Loki, he closes the single boundary-value loop that brought him there.
+              Overlapping Lokis inside the TVA during Season 2 satisfy Novikov self-consistency as a fixed point on a single causal track rather than spawning duplicate TVAs. When future Loki steps into the hallway to prune past Loki, he closes the single boundary-value loop that brought him there. The quantum counterpart of this rule is Deutsch's fixed-point condition (Equation 11).
             </div>
           </li>
           <li class="flex gap-3">
             <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#38BDF8]"></span>
             <div>
               <strong class="text-[#F8FAFC]">Sakaar distinction:</strong>
-              Thor arriving weeks after Loki on Sakaar in <em>Thor: Ragnarok</em> is a <span class="font-mono text-[#38BDF8]">t</span>-layer proper-time redshift and wormhole metric skew (<span class="font-mono text-[#38BDF8]">dτ_prop = √(-g_μν dx^μ dx^ν)</span>). It serves as a helpful cousin analogy for transit lag, not proof that the <span class="font-mono text-[#A855F7]">τ</span>-layer Void obeys General Relativity time dilation.
+              Thor arriving weeks after Loki on Sakaar in <em>Thor: Ragnarok</em>, even though they left the Bifrost seconds apart, is a <span class="font-mono text-[#38BDF8]">t</span>-layer proper-time redshift and wormhole metric skew (<span class="font-mono text-[#38BDF8]">dτ_prop = √(-g_μν dx^μ dx^ν)</span>). It serves as a helpful cousin analogy for transit lag, not proof that the <span class="font-mono text-[#A855F7]">τ</span>-layer Void obeys General Relativity time dilation.
             </div>
           </li>
         </ul>
@@ -458,7 +473,7 @@
             <div class="accordion-content">
               <div class="accordion-inner">
                 <p class="px-4 pb-4 text-sm text-[#94A3B8]">
-                  Pruned at <span class="font-mono text-[#F8FAFC]">10, 20, 30</span> with <span class="font-mono text-[#F8FAFC]">r_tau = 1</span>, but Sylvie hits a massive negative fast-forward <span class="font-mono text-[#F43F5E]">delta = -25</span>. Arrivals become Mobius (<span class="font-mono">15</span>), Loki (<span class="font-mono">26</span>), Sylvie (<span class="font-mono text-[#F43F5E]">5</span>), breaking strict FIFO into bounded out-of-order delivery.
+                  Pruned at <span class="font-mono text-[#F8FAFC]">10, 20, 30</span> with <span class="font-mono text-[#F8FAFC]">r_tau = 1</span> and jitter <span class="font-mono text-[#F8FAFC]">+5, +6</span> for Mobius and Loki, but Sylvie, who self-pruned, hits a massive negative fast-forward <span class="font-mono text-[#F43F5E]">delta = -25</span>. Arrivals become Mobius (<span class="font-mono">15</span>), Loki (<span class="font-mono">26</span>), Sylvie (<span class="font-mono text-[#F43F5E]">5</span>), breaking strict FIFO into bounded out-of-order delivery.
                 </p>
               </div>
             </div>
@@ -563,7 +578,7 @@
             <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#A855F7]"></span>
             <div>
               <strong class="text-[#F8FAFC]">Exponential Alioth consumption:</strong>
-              During He Who Remains' reign, Alioth only had to clean up occasional single-line prunings (like one stray Loki or a rogue city block). Post-Loki, with entire realities dying of anchor-being loss or smashing together in incursions, Alioth's consumption rate must scale exponentially alongside the multiversal scrap volume, shifting from a steady street sweeper to a runaway industrial incinerator.
+              During He Who Remains' reign, Alioth only had to clean up occasional single-line prunings (like one stray Loki or a rogue city block). Post-Loki, with entire realities dying of anchor-being loss or smashing together in incursions, Alioth's consumption rate must scale exponentially alongside the multiversal scrap volume, shifting from a steady street sweeper to a runaway industrial incinerator. That ramp-up cannot last forever: the finite cap <span class="font-mono text-[#A855F7]">C_max</span> from the free-energy budget (Equation 7) is where overflow, and therefore incursions, begin.
             </div>
           </li>
         </ul>
@@ -598,6 +613,27 @@
               Normal branches must stay isolated (decohered), so incursions must be treated explicitly as boundary-failure exceptions rather than everyday physics.
             </div>
           </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#94A3B8]"></span>
+            <div>
+              <strong class="text-[#F8FAFC]">Physics status of the borrowed terms:</strong>
+              Decoherence and causal partial orders are standard physics. Many-worlds is one interpretation of quantum mechanics, not a settled result. Closed timelike curves appear in some solutions of general relativity, but none has been observed, and the Novikov and Deutsch rules are proposals. The Lindblad, free-energy and entropy-sink language is analogy for the MCU.
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#94A3B8]"></span>
+            <div>
+              <strong class="text-[#F8FAFC]">The meta-time axis is speculative:</strong>
+              Standard relativity has a single time dimension. Here <span class="font-mono text-[#F59E0B]">τ</span> works more like a version counter or audit clock than a second physical time. A few fringe proposals, such as Itzhak Bars's two-time physics, add a time dimension, but none is established.
+            </div>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#94A3B8]"></span>
+            <div>
+              <strong class="text-[#F8FAFC]">Spatial-only bridges are a model rule:</strong>
+              In real general relativity, a traversable wormhole could become a time machine if one mouth were moved or accelerated (Morris, Thorne and Yurtsever). So the page's rule that the Bifrost and Stormbreaker never change <span class="font-mono text-[#38BDF8]">t</span> is an assumption taken from how the MCU uses them, not a physics theorem.
+            </div>
+          </li>
         </ul>
       </section>
 
@@ -605,7 +641,7 @@
       <section id="math-appendix" class="rounded-2xl border border-[#A855F7]/30 bg-[#111827]/85 p-6 sm:p-8 shadow-xl">
         <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-mono uppercase tracking-wider text-[#A855F7]">Section 06 : Formalization</span>
-          <span class="rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-0.5 text-[11px] font-mono text-[#E9D5FF]">8 Equations + 2 Simulators</span>
+          <span class="rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 px-2.5 py-0.5 text-[11px] font-mono text-[#E9D5FF]">14 Equations + 2 Simulators</span>
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold text-[#F8FAFC] mb-3">
           Mathematical Appendix &amp; Formal Equations
@@ -654,7 +690,7 @@
             </div>
             <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Monotonicity &amp; FIFO Guardrail (With Jitter Bound)</h3>
             <div class="overflow-x-auto py-1 text-center">
-              $$\tau_{\text{TVA}}(A) < \tau_{\text{TVA}}(B) \implies \tau_{\text{Void}}(A) < \tau_{\text{Void}}(B) \iff \delta_A - \delta_B < r_\tau \big(\tau_{\text{TVA}}(B) - \tau_{\text{TVA}}(A)\big)$$
+              $$\text{Given } \tau_{\text{TVA}}(A) < \tau_{\text{TVA}}(B): \qquad \tau_{\text{Void}}(A) < \tau_{\text{Void}}(B) \iff \delta_A - \delta_B < r_\tau \big(\tau_{\text{TVA}}(B) - \tau_{\text{TVA}}(A)\big)$$
             </div>
             <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
               Strict FIFO holds as long as the jitter difference <span class="font-mono text-[#F8FAFC]">δ_A - δ_B</span> stays smaller than the scaled interval between pruning timestamps. Once negative fast-forward jitter exceeds that gap, delivery flips into bounded out-of-order arrival.
@@ -697,7 +733,7 @@
               </div>
               <div>
                 <div class="flex justify-between text-xs mb-1">
-                  <label for="sim-d3" class="text-[#CBD5E1]">Sylvie jitter (<span class="font-mono">δ_3</span> at τ=30)</label>
+                  <label for="sim-d3" class="text-[#CBD5E1]">Sylvie self-prune jitter (<span class="font-mono">δ_3</span> at τ=30)</label>
                   <span id="val-d3" class="font-mono text-[#F8FAFC]">+4</span>
                 </div>
                 <input id="sim-d3" type="range" min="-35" max="30" step="1" value="4" class="w-full purple-thumb" oninput="updateTransferSim()">
@@ -715,7 +751,7 @@
                   <div id="out-l" class="font-mono text-lg font-bold text-[#F59E0B]">29.0</div>
                 </div>
                 <div class="rounded-lg bg-[#0B1120] p-2.5 border border-[#1E293B]">
-                  <div class="text-[11px] text-[#94A3B8]">Sylvie (τ=30)</div>
+                  <div class="text-[11px] text-[#94A3B8]">Sylvie, self-prune (τ=30)</div>
                   <div id="out-s" class="font-mono text-lg font-bold text-[#A855F7]">49.0</div>
                 </div>
               </div>
@@ -757,6 +793,9 @@
             <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
               Two micro-histories <span class="font-mono text-[#38BDF8]">γ_1</span> and <span class="font-mono text-[#38BDF8]">γ_2</span> belong to the same equivalence class when their downstream observable delta vanishes after re-coupling time <span class="font-mono text-[#38BDF8]">t_r</span>. Classic Loki's exile stayed confluent until he attempted to re-enter Thor's causal cone, pushing <span class="font-mono text-[#F43F5E]">ΔO &gt; 0</span>.
             </p>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Practical note: a real variance sensor would use a tolerance <span class="font-mono text-[#F8FAFC]">ε</span> instead of exactly zero. With a tolerance, the relation is no longer transitive (many tiny steps can drift past <span class="font-mono text-[#F8FAFC]">ε</span>), so classes are better defined by comparing each history against the trunk: <span class="font-mono text-[#F8FAFC]">γ</span> joins the trunk class only if <span class="font-mono text-[#F8FAFC]">‖O(γ) − O(trunk)‖ &lt; ε</span>.
+            </p>
           </div>
 
           <!-- Eq 6 -->
@@ -771,6 +810,9 @@
             </div>
             <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
               Under a normal apocalypse occurring at critical timestamp <span class="font-mono text-[#F8FAFC]">t_c</span>, all surviving footprints vanish and the variance integral <span class="font-mono text-[#38BDF8]">V_Nexus = 0</span>. On Lamentis-1, shifting the destruction timestamp slightly earlier (<span class="font-mono text-[#F59E0B]">Δt_shift &gt; 0</span>) alters the exit boundary condition and leaks a non-zero Nexus cascade.
+            </p>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Status: <span class="font-mono text-[#F8FAFC]">V_Nexus &gt; 0</span> after the shift is the hypothesis itself, not something derived. Here <span class="font-mono text-[#F8FAFC]">ΔO(t)</span> is measured against the unshifted baseline timeline.
             </p>
           </div>
 
@@ -795,12 +837,12 @@
               <span class="text-xs font-mono uppercase tracking-wider text-[#A855F7]">Equation 08</span>
               <span class="text-xs text-[#94A3B8]">Void Sink Stability</span>
             </div>
-            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Exponential Alioth Consumption Scaling Law</h3>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Exponential-Then-Saturating Alioth Consumption Law</h3>
             <div class="overflow-x-auto py-1 text-center">
-              $$\frac{dS_{\text{Void}}}{d\tau} = \Phi_{\text{in}}(\tau) - C_{\text{Alioth}}(\tau), \qquad C_{\text{Alioth}}(\tau) = C_0 \, e^{\lambda \tau} \ge \Phi_{\text{in}}(\tau)$$
+              $$\frac{dS_{\text{Void}}}{d\tau} = \Phi_{\text{in}}(\tau) - C_{\text{Alioth}}(\tau), \qquad C_{\text{Alioth}}(\tau) = \min\!\big(C_0\, e^{\lambda \tau},\; C_{\max}\big)$$
             </div>
             <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
-              To prevent the Void entropy sink <span class="font-mono text-[#A855F7]">S_Void</span> from overflowing as the multiversal scrap inflow <span class="font-mono text-[#38BDF8]">Φ_in(τ)</span> explodes from single-line prunings to entire dying worlds, Alioth's consumption rate <span class="font-mono text-[#A855F7]">C_Alioth(τ)</span> must scale exponentially with growth rate <span class="font-mono text-[#F8FAFC]">λ</span>.
+              To prevent the Void entropy sink <span class="font-mono text-[#A855F7]">S_Void</span> from overflowing as the multiversal scrap inflow <span class="font-mono text-[#38BDF8]">Φ_in(τ)</span> explodes from single-line prunings to entire dying worlds, Alioth's consumption rate <span class="font-mono text-[#A855F7]">C_Alioth(τ)</span> must ramp up exponentially with growth rate <span class="font-mono text-[#F8FAFC]">λ</span>, but only until it reaches a finite hardware cap <span class="font-mono text-[#F8FAFC]">C_max</span> tied to the free-energy budget in Equation 7. If inflow ever exceeds that cap, the sink overflows, which is this model's route to incursions and collapse.
             </p>
           </div>
 
@@ -816,7 +858,7 @@
               </span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <label for="sim-tau" class="text-[#CBD5E1]">Meta-time (<span class="font-mono text-[#F59E0B]">τ</span>)</label>
@@ -837,6 +879,13 @@
                   <span id="val-inflow" class="font-mono text-[#F8FAFC]">8</span>
                 </div>
                 <input id="sim-inflow" type="range" min="1" max="50" step="1" value="8" class="w-full" oninput="updateAliothSim()">
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <label for="sim-cmax" class="text-[#CBD5E1]">Capacity cap (<span class="font-mono text-[#F8FAFC]">C_max</span>)</label>
+                  <span id="val-cmax" class="font-mono text-[#F8FAFC]">30</span>
+                </div>
+                <input id="sim-cmax" type="range" min="5" max="60" step="1" value="30" class="w-full" oninput="updateAliothSim()">
               </div>
             </div>
 
@@ -861,6 +910,96 @@
             </div>
           </div>
 
+
+          <!-- Eq 09 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">Equation 09</span>
+              <span class="text-xs text-[#94A3B8]">Decoherence Dynamics</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Lindblad Pointer-State Decoherence &amp; Branch Isolation</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\frac{d\rho}{dt} = -\frac{i}{\hbar}[H,\rho] + \sum_k \gamma_k\Big(L_k \rho L_k^{\dagger} - \tfrac{1}{2}\{L_k^{\dagger}L_k,\rho\}\Big), \qquad \rho_{ab}(t) = \rho_{ab}(0)\,e^{-\Gamma_{ab}t}$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Branches act as pointer states. The off-diagonal term <span class="font-mono text-[#38BDF8]">ρ_ab</span> between branches a and b decays at rate <span class="font-mono text-[#F8FAFC]">Γ_ab</span>, so a large rate means the two forks no longer interfere and stay isolated. An incursion is the failure case <span class="font-mono text-[#F8FAFC]">Γ_ab → 0</span>, where interference returns. Physics status: decoherence explains why branches stop interfering, but it does not by itself prove many-worlds, so read this as an analogy.
+            </p>
+          </div>
+
+          <!-- Eq 10 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">Equation 10</span>
+              <span class="text-xs text-[#94A3B8]">Causal Structure</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Causal Partial Order on the Branching Tree</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$x \prec y \iff x \text{ is an ancestor of } y, \qquad x \parallel y \iff x \neq y \wedge \neg(x \prec y) \wedge \neg(y \prec x)$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Before Loki the order is total: a single chain where any two events are comparable. After Loki, any point may have child branches, and sibling branches are incomparable (<span class="font-mono text-[#F8FAFC]">x ∥ y</span>), so nothing on one fork can cause anything on another unless an incursion breaks the isolation from Equation 9.
+            </p>
+          </div>
+
+          <!-- Eq 11 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#F59E0B]">Equation 11</span>
+              <span class="text-xs text-[#94A3B8]">Quantum Loop Rule</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Deutsch Fixed-Point Condition for Closed Timelike Curves</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\rho_{\text{CTC}} = \operatorname{Tr}_{\text{CR}}\!\Big[\,U\,\big(\rho_{\text{CR}} \otimes \rho_{\text{CTC}}\big)\,U^{\dagger}\Big]$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Equation 4 is the classical Novikov rule: a loop must be self-consistent. Deutsch's model is the quantum counterpart: the loop state <span class="font-mono text-[#F59E0B]">ρ_CTC</span> must be a fixed point of the interaction <span class="font-mono text-[#F8FAFC]">U</span> with the chronology-respecting system <span class="font-mono text-[#F8FAFC]">ρ_CR</span>, and a solution always exists. Season 2's self-prune loop fits either rule. Neither has experimental support; both are theoretical proposals.
+            </p>
+          </div>
+
+          <!-- Eq 12 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#F59E0B]">Equation 12</span>
+              <span class="text-xs text-[#94A3B8]">Queue Safety Margin</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">FIFO Safety Bound &amp; the Synced-Clock Special Case</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\Delta\tau_{\min} > \frac{2\,\delta_{\max}}{r_\tau} \;\Longrightarrow\; \text{FIFO holds for every pair}, \qquad (r_\tau, \delta_i) = (1, 0) \;\Longrightarrow\; \Delta\tau_{\text{Void}} = \Delta\tau_{\text{TVA}}$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              The worst jitter difference between any two events is <span class="font-mono text-[#F8FAFC]">2δ_max</span>, so spacing larger than <span class="font-mono text-[#F8FAFC]">2δ_max / r_τ</span> guarantees arrival order. The perfectly synced-clock assumption behind this whole page is the special case <span class="font-mono text-[#F8FAFC]">r_τ = 1</span> and <span class="font-mono text-[#F8FAFC]">δ_i = 0</span>.
+            </p>
+          </div>
+
+          <!-- Eq 13 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#38BDF8]">Equation 13</span>
+              <span class="text-xs text-[#94A3B8]">Branch Growth Under a Cap</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">Logistic Branch Growth Under the Free-Energy Cap</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\frac{dN}{d\tau} = \mu N\Big(1 - \frac{N}{N_{\max}}\Big), \qquad N_{\max} = \Big\lfloor \frac{F_{\max} - F_{\text{Void}}}{\bar f} \Big\rfloor$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              After Loki, branching starts out exponential (<span class="font-mono text-[#F8FAFC]">N ≈ N₀e^(μτ)</span>) and levels off at <span class="font-mono text-[#F8FAFC]">N_max</span>, the number of branches the finite budget of Equation 7 can hold, where <span class="font-mono text-[#F8FAFC]">f̄</span> is the average free energy per branch. This is why runaway branching cannot continue forever, and why Alioth's workload in Equation 8 is bounded too.
+            </p>
+          </div>
+
+          <!-- Eq 14 -->
+          <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <span class="text-xs font-mono uppercase tracking-wider text-[#A855F7]">Equation 14</span>
+              <span class="text-xs text-[#94A3B8]">Sink Stability Condition</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#F8FAFC] mb-3">When Alioth Keeps Up with Exponential Scrap Inflow</h3>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\Phi_{\text{in}} = \Phi_0 e^{\mu\tau}, \quad C = C_0 e^{\lambda\tau} \;\Longrightarrow\; \Big(\tfrac{dS_{\text{Void}}}{d\tau} \le 0 \ \ \forall \tau \ge 0\Big) \iff \big(C_0 \ge \Phi_0 \ \text{and}\ \lambda \ge \mu\big)$$
+            </div>
+            <p class="mt-3 text-xs sm:text-sm text-[#94A3B8]">
+              Alioth stays ahead only if it starts at least as fast as the inflow and its growth rate is at least as large. Once consumption is capped at <span class="font-mono text-[#A855F7]">C_max</span> (Equation 8), any inflow that keeps growing exponentially will eventually overflow the sink. That is why branching has to saturate (Equation 13), and why the sink stays stable only if the saturated inflow stays at or below <span class="font-mono text-[#A855F7]">C_max</span>.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -871,20 +1010,26 @@
           <span class="rounded-full border border-[#34D399]/30 bg-[#34D399]/10 px-2.5 py-0.5 text-[11px] font-mono text-[#6EE7B7]">Side Notes</span>
         </div>
         <h2 class="text-xl sm:text-2xl font-bold text-[#F8FAFC] mb-4">
-          Extra Trivia: Bifrost Spatial-Only Limit &amp; Endgame Mobius/Quantum Mechanics
+          Extra Trivia: Bifrost &amp; Stormbreaker Spatial-Only Limit, Endgame Mobius/Quantum Mechanics
         </h2>
         <p class="mb-5 text-[15px] sm:text-base text-[#CBD5E1]">
-          Kept separate from the core timeline physics above so the main Twin-Rail model stays clean, these two notes address why the Bifrost cannot act as a time machine and how <em>Avengers: Endgame</em> navigated <span class="font-mono text-[#38BDF8]">t</span>-layer branches.
+          Kept separate from the core timeline physics above so the main Twin-Rail model stays clean, these two notes address why the Bifrost and Stormbreaker cannot act as a time machine and how <em>Avengers: Endgame</em> navigated <span class="font-mono text-[#38BDF8]">t</span>-layer branches.
         </p>
 
         <div class="space-y-5 text-[15px] sm:text-base text-[#CBD5E1]">
           <div class="rounded-xl border border-[#1E293B] bg-[#0B1120] p-5">
-            <h3 class="text-base font-semibold text-[#38BDF8] mb-2">1. Disproving Bifrost Time Travel (Spatial-Only Bridge)</h3>
+            <h3 class="text-base font-semibold text-[#38BDF8] mb-2">1. Why the Bifrost and Stormbreaker Cannot Bend Time (Spatial-Only Bridge)</h3>
             <p class="text-sm text-[#94A3B8] mb-3">
               The Bifrost operates strictly as a spatial Einstein-Rosen bridge across coordinates <span class="font-mono text-[#38BDF8]">(x, y, z)</span> along a fixed branch <span class="font-mono text-[#38BDF8]">b</span> and time slice <span class="font-mono text-[#38BDF8]">t</span>. It enforces <span class="font-mono text-[#F8FAFC]">Δt = 0, Δb = 0, Δτ = 0</span>. Because it has zero projection onto the meta-temporal axis or past light cones, it cannot reverse causality or carry Asgardians to the TVA or Citadel.
             </p>
             <div class="overflow-x-auto py-1 text-center">
               $$\mathcal{B}_{\text{Bifrost}}(x, y, z, t, b, \tau) = (x', y', z', t, b, \tau)$$
+            </div>
+            <p class="mt-4 mb-3 text-sm text-[#94A3B8]">
+              <strong class="text-[#F8FAFC]">Stormbreaker follows the same rule.</strong> A normal Stormbreaker cannot bend or flow time. Its Bifrost summon is the same spatial bridge, so it carries Thor and anyone with him across <span class="font-mono text-[#38BDF8]">(x, y, z)</span> only. Any shift in <span class="font-mono text-[#38BDF8]">t</span>, branch <span class="font-mono text-[#38BDF8]">b</span> or <span class="font-mono text-[#F59E0B]">τ</span> needs an external mechanism set up around it, such as Pym-particle Quantum Realm travel with the Time-Space GPS (<em>Endgame</em>), the Time Stone, or TVA hardware like the TemPad. The weapon supplies the spatial leg; the external operator supplies the temporal leg.
+            </p>
+            <div class="overflow-x-auto py-1 text-center">
+              $$\mathcal{X}_{\text{ext}} \circ \mathcal{B}_{\text{Stormbreaker}} : (x, y, z, t, b, \tau) \longmapsto (x', y', z',\, t + \Delta t,\, b',\, \tau + \Delta\tau), \qquad (\Delta t, \Delta\tau) \neq (0, 0) \implies \mathcal{X}_{\text{ext}} \neq \mathrm{id}$$
             </div>
           </div>
 
@@ -901,6 +1046,10 @@
       </section>
 
     </article>
+
+    <p class="mt-10 text-center text-xs leading-relaxed text-[#94A3B8]">
+      Fan theory for entertainment. Not affiliated with or endorsed by Marvel Entertainment or The Walt Disney Company. Marvel and related names are trademarks of their owners. The equations are analogies, not claims that the MCU follows these physics.
+    </p>
 
     <!-- Footer Controls -->
     <footer class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl border border-[#1E293B] bg-[#111827] px-6 py-5">
@@ -970,6 +1119,10 @@
       const items = document.querySelectorAll('.accordion-item');
       const openCount = document.querySelectorAll('.accordion-item.open').length;
       allExpanded = openCount === items.length && items.length > 0;
+      items.forEach(it => {
+        const b = it.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', it.classList.contains('open') ? 'true' : 'false');
+      });
       document.getElementById('toggle-all-top').textContent = allExpanded ? 'Collapse All' : 'Expand All';
       document.getElementById('toggle-all-footer').textContent = allExpanded ? 'Collapse All Examples' : 'Expand All Examples';
     }
@@ -1053,13 +1206,17 @@
       const tau = parseFloat(document.getElementById('sim-tau').value);
       const lambda = parseFloat(document.getElementById('sim-lambda').value);
       const inflow = parseFloat(document.getElementById('sim-inflow').value);
+      const cmax = parseFloat(document.getElementById('sim-cmax').value);
 
       document.getElementById('val-tau').textContent = tau.toFixed(0);
       document.getElementById('val-lambda').textContent = lambda.toFixed(2);
       document.getElementById('val-inflow').textContent = inflow.toFixed(0);
+      document.getElementById('val-cmax').textContent = cmax.toFixed(0);
 
       const c0 = 1.0;
-      const consumption = c0 * Math.exp(lambda * tau);
+      const uncapped = c0 * Math.exp(lambda * tau);
+      const capped = uncapped >= cmax;
+      const consumption = Math.min(uncapped, cmax);
       const ds = inflow - consumption;
 
       document.getElementById('out-c').textContent = consumption.toFixed(2);
@@ -1080,7 +1237,9 @@
         outDs.className = 'font-mono text-lg font-bold text-[#F43F5E]';
         badge.textContent = 'Sink Overflowing';
         badge.className = 'rounded-full border border-[#F43F5E]/40 bg-[#F43F5E]/15 px-3 py-1 text-xs font-semibold text-[#F43F5E]';
-        note.textContent = 'Scrap inflow outpaces Alioth consumption. Increase λ or τ to restore Void stability.';
+        note.textContent = capped
+          ? 'Alioth is at its cap (C_max) and inflow still exceeds it. The sink overflows, which is where incursions begin. Raise C_max or lower the inflow.'
+          : 'Scrap inflow outpaces Alioth consumption. Increase λ or τ to restore Void stability.';
       }
     }
 
@@ -1097,22 +1256,31 @@
         '',
         '5/ Confluent detours (Classic Loki) snap back into the trunk until re-coupling triggers a Nexus spike. Apocalypses act as Cauchy boundary filters; Lamentis-1 shifts the phase-transition timestamp.',
         '',
-        '6/ Yggdrasil runs under a finite free-energy cap. Alioth scales exponentially (C = C0 * e^(lambda * tau)) to recycle scrap. Bonus trivia: Bifrost is spatial-only (Delta t = 0); Endgame Mobius GPS locks t-layer returns.'
+        '6/ Yggdrasil runs under a finite free-energy cap. Alioth scales exponentially (C = C0 * e^(lambda * tau)) to recycle scrap. Bonus: Bifrost and Stormbreaker are spatial-only (Delta t = 0), so time shifts need external hardware; Endgame Mobius GPS locks t-layer returns.'
       ].join('\n');
 
-      const textarea = document.createElement('textarea');
-      textarea.value = threadText;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('Thread summary copied to clipboard.');
-      } catch (err) {
-        showToast('Could not copy automatically. Please copy manually.');
+      const fallbackCopy = () => {
+        const textarea = document.createElement('textarea');
+        textarea.value = threadText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Thread summary copied to clipboard.');
+        } catch (err) {
+          showToast('Could not copy automatically. Please copy manually.');
+        }
+        document.body.removeChild(textarea);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(threadText)
+          .then(() => showToast('Thread summary copied to clipboard.'))
+          .catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
-      document.body.removeChild(textarea);
     }
 
     function showToast(message) {
@@ -1129,6 +1297,7 @@
     // Initialize simulators on load
     updateTransferSim();
     updateAliothSim();
+    syncToggleButtons();
   </script>
 </body>
 </html>
